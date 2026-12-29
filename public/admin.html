@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin | Fliqps Thumbnails</title>
+  <script src="js/background.js"></script>
+  <script src="js/accent.js"></script>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="index.html">Fliqps <span class="script">Thumbnails</span></a>
+      <nav class="tabs" aria-label="Sections">
+        <a href="index.html">Home</a>
+        <a href="profile.html" data-auth-only hidden>Profile</a>
+        <a href="index.html#account" data-auth-link>Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-main">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Staff</p>
+        <h1>Admin</h1>
+      </div>
+
+      <div id="admin-gate" class="panel-box notice">
+        <p id="gate-text">Checking your access...</p>
+        <a id="gate-signin" class="btn" href="index.html#account" hidden>Sign in</a>
+      </div>
+
+      <div id="unlock-panel" class="panel-box" hidden>
+        <form id="unlock-form" class="form-stack" novalidate>
+          <div class="field">
+            <label for="unlock-password">Admin password</label>
+            <input id="unlock-password" type="password" autocomplete="current-password" required>
+          </div>
+          <div class="inline-row">
+            <button id="unlock-submit" class="btn" type="submit">Unlock admin</button>
+          </div>
+          <p id="unlock-status" class="field-help" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div id="admin-panel" hidden>
+        <div class="admin-tools">
+          <section class="panel-box" aria-labelledby="edit-title">
+            <h2 id="edit-title">Site text</h2>
+            <p class="field-help">Changes appear on the home page. Leave a box empty to show the original wording.</p>
+            <div class="form-stack" style="margin-top:20px">
+              <div class="field">
+                <label for="edit-key">Text to edit</label>
+                <select id="edit-key">
+                  <option value="hero_lead">Intro line under the title</option>
+                  <option value="pricing_note">Pricing note</option>
+                  <option value="gallery_empty">Gallery message</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="edit-value">New text</label>
+                <textarea id="edit-value" maxlength="2000"></textarea>
+                <p id="edit-count" class="field-help">0 / 2,000 characters</p>
+              </div>
+              <div class="inline-row">
+                <button id="edit-save" class="btn" type="button">Save text</button>
+              </div>
+              <p id="edit-status" class="field-help" role="status" aria-live="polite"></p>
+            </div>
+            <h3 style="margin-top:28px">Earlier versions</h3>
+            <p class="field-help">The last 20 saved versions of the selected text. Restore loads one into the box above; save to publish it.</p>
+            <ul id="versions" class="versions"></ul>
+          </section>
+
+          <section class="panel-box" aria-labelledby="chat-title">
+            <h2 id="chat-title">Staff chat</h2>
+            <div id="chat-log" class="chat-log" aria-live="polite"></div>
+            <form id="chat-form" class="chat-form" novalidate>
+              <label class="sr-only" for="chat-body">Message</label>
+              <textarea id="chat-body" maxlength="2000" rows="3" placeholder="Write a message for staff"></textarea>
+              <button id="chat-send" class="btn" type="submit">Send</button>
+              <p id="chat-status" class="field-help" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav class="footer-links" aria-label="Footer">
+        <a href="index.html">Thumbnails</a>
+      </nav>
+      <p>&copy; Fliqps</p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

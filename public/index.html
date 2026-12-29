@@ -27,6 +27,8 @@
         <a href="#pricing" aria-current="false">Pricing</a>
         <a href="#faq" aria-current="false">FAQ</a>
         <a href="pfps.html" aria-current="false">PFPs</a>
+        <a href="users.html" aria-current="false">Users</a>
+        <a href="profile.html" aria-current="false" data-auth-only hidden>Profile</a>
         <a href="#account" aria-current="false" data-auth-link>Sign in</a>
       </nav>
       <a class="discord-btn" href="https://discord.gg/AXPqTxb42c" target="_blank" rel="noopener" aria-label="Join the Discord server"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.1 14.1 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.1.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg><span>Discord</span></a>
@@ -40,7 +42,7 @@
           <p class="badge">Made by hand. No AI.</p>
           <h1>Minecraft Thumbnails <span class="script">made by hand</span></h1>
           <div class="ornament" aria-hidden="true"><span></span></div>
-          <p class="lead">
+          <p class="lead" data-content="hero_lead">
             Fliqps Thumbnails is a small service for Minecraft creators. Tell us about your video,
             talk the design through with us, and get a thumbnail that suits your channel.
           </p>
@@ -63,7 +65,7 @@
           <li class="card">
             <span class="step-num" aria-hidden="true">01</span>
             <h3>Sign in</h3>
-            <p>Use your Discord or Google account. You do not need a new password.</p>
+            <p>Use Discord, Google, or an email address and password.</p>
           </li>
           <li class="card">
             <span class="step-num" aria-hidden="true">02</span>
@@ -89,7 +91,7 @@
         <div class="section-head">
           <p class="eyebrow">Gallery</p>
           <h2>Recent work</h2>
-          <p>Examples will appear here once the owner has approved them for display.</p>
+          <p data-content="gallery_empty">Examples will appear here once the owner has approved them for display.</p>
         </div>
         <div class="grid">
           <button class="frame thumb-tile" type="button" aria-pressed="false" data-title="PVPING UNTIL IM MONITIZED" data-views="24K views" data-time="3 days ago">
@@ -159,7 +161,7 @@
       <div class="wrap">
         <h2>Pricing</h2>
         <h2 class="free">FREE!</h2>
-        <p>Every thumbnail is free at the moment.</p>
+        <p data-content="pricing_note">Every thumbnail is free at the moment.</p>
       </div>
     </section>
 
@@ -172,7 +174,7 @@
         <div class="faq">
           <details>
             <summary>How do I sign in?</summary>
-            <p>Choose Discord or Google in the Account section. We receive your name, email address and profile details from that account. We never receive or store your password.</p>
+            <p>Choose Discord or Google in the Account section, or create an account with your email address and a password of your own. Passwords are scrambled before they are stored.</p>
           </details>
           <details>
             <summary>Which file types can I send?</summary>
@@ -202,15 +204,32 @@
         </div>
 
         <div id="account-signed-out" class="account">
-          <p class="lead">Choose the account you already use. You do not need a new password.</p>
+          <p class="lead">Use the account you already have, or create one with your email address.</p>
           <p class="note">
-            We store the profile details your sign-in account shares with us, including your email address.
-            We never receive or store your Discord or Google password.
+            We store your name, email address and profile picture. Passwords are scrambled before they are stored, so nobody can read them, including us.
           </p>
           <div class="provider-list">
             <button class="btn btn-accent" type="button" data-provider="discord">Continue with Discord</button>
             <button class="btn" type="button" data-provider="google">Continue with Google</button>
           </div>
+          <div class="auth-divider"><span>or use email</span></div>
+          <form id="email-form" class="email-form" novalidate>
+            <div class="field">
+              <label for="email-address">Email address</label>
+              <input id="email-address" type="email" autocomplete="email" required>
+            </div>
+            <div class="field" id="email-name-field" hidden>
+              <label for="email-name">Display name</label>
+              <input id="email-name" type="text" autocomplete="nickname" maxlength="40">
+            </div>
+            <div class="field">
+              <label for="email-password">Password</label>
+              <input id="email-password" type="password" autocomplete="current-password" required>
+              <p class="field-help" id="email-help"></p>
+            </div>
+            <button class="btn btn-accent" type="submit" id="email-submit">Sign in</button>
+            <button class="btn-text" type="button" id="email-toggle">Create an account instead</button>
+          </form>
         </div>
 
         <div id="account-signed-in" class="account" hidden>
@@ -219,7 +238,10 @@
             <dt>Email</dt><dd id="acc-email"></dd>
             <dt>Signed in with</dt><dd id="acc-provider"></dd>
           </dl>
-          <button class="btn" type="button" id="sign-out">Sign out</button>
+          <div class="actions">
+            <a class="btn btn-accent" href="profile.html">Edit profile</a>
+            <button class="btn" type="button" id="sign-out">Sign out</button>
+          </div>
           <p class="note">Requests and messages are being built and will appear here once they are live.</p>
         </div>
 
@@ -286,5 +308,6 @@
   <script src="js/site.js" defer></script>
   <script src="js/gallery.js" defer></script>
   <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/content.js"></script>
 </body>
 </html>
