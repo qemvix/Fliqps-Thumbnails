@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PFPs | Fliqps Thumbnails</title>
+  <meta name="description" content="Profile pictures from Fliqps. Browse the gallery, see how a picture looks on Discord, and get one free.">
+  <script src="js/background.js"></script>
+  <script src="js/accent.js"></script>
+  <link rel="stylesheet" href="css/pfps.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="pfps.html">Fliqps <span>PFPs</span></a>
+      <nav class="tabs" aria-label="Services">
+        <a href="index.html">Thumbnails</a>
+        <a href="pfps.html" aria-current="page">PFPs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero">
+      <div class="wrap">
+        <p class="kicker">Profile pictures</p>
+        <h1>Profile pictures for your channel and more</h1>
+        <p class="lead">Browse the gallery and pick a style you like. Select any picture to see how it looks on Discord.</p>
+        <div class="actions">
+          <a class="pill pill-accent" href="#gallery">See the gallery</a>
+          <a class="pill" href="#steps">How it works</a>
+        </div>
+      </div>
+      <span class="ring" aria-hidden="true"></span>
+    </section>
+
+    <section id="gallery" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Gallery</p>
+          <h2>Pick a picture</h2>
+          <p>Select a picture to see an example.</p>
+        </div>
+
+        <div class="gallery">
+          <button class="tile" type="button" aria-pressed="false" data-name="Qemvix" data-message="What do you think of this one?">
+            <img src="images/pfps/1qemvix.png" alt="Profile picture: Qemvix" loading="lazy">
+          </button>
+          <button class="tile" type="button" aria-pressed="false" data-name="Nimbus Core" data-message="I might switch my picture to this one.">
+            <img src="images/pfps/nimbus_core_pfp.png" alt="Profile picture: Nimbus Core" loading="lazy">
+          </button>
+          <button class="tile" type="button" aria-pressed="false" data-name="Lenny" data-message="Does this one suit my channel?">
+            <img src="images/pfps/lenny_pfp.png" alt="Profile picture: Lenny" loading="lazy">
+          </button>
+          <button class="tile" type="button" aria-pressed="false" data-name="Prior" data-message="Clean and simple. I like it.">
+            <img src="images/pfps/prior.png" alt="Profile picture: Prior" loading="lazy">
+          </button>
+          <button class="tile" type="button" aria-pressed="false" data-name="Middle Person" data-message="This is the one I want to use from now on.">
+            <img src="images/pfps/Middle_person_3.png" alt="Profile picture: Middle Person" loading="lazy">
+          </button>
+          <button class="tile" type="button" aria-pressed="false" data-name="Wams" data-message="Found this one in the gallery. Looks good.">
+            <img src="images/pfps/wams_2.png" alt="Profile picture: Wams" loading="lazy">
+          </button>
+        </div>
+
+        <section id="example" class="example" aria-labelledby="example-title" hidden>
+          <div class="example-head">
+            <h3 id="example-title">Example</h3>
+            <button class="pill" type="button" id="example-close">Close</button>
+          </div>
+          <div class="discord">
+            <div class="message">
+              <img class="avatar" id="example-avatar" src="" alt="">
+              <div class="message-body">
+                <p class="message-meta">
+                  <span class="user" id="example-name"></span>
+                  <span class="time">Today at 18:42</span>
+                </p>
+                <p class="message-text" id="example-text"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="steps" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">How it works</p>
+          <h2>Three steps</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-circle" aria-hidden="true">1</span>
+            <h3>Pick a style</h3>
+            <p>Browse the gallery and select a picture you like.</p>
+          </li>
+          <li>
+            <span class="step-circle" aria-hidden="true">2</span>
+            <h3>Tell us which one</h3>
+            <p>Let us know which picture you want and any changes you would like.</p>
+          </li>
+          <li>
+            <span class="step-circle" aria-hidden="true">3</span>
+            <h3>Use it</h3>
+            <p>Set it as your profile picture on Discord, YouTube or anywhere else.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="pricing" class="section price">
+      <div class="wrap">
+        <p class="kicker">Pricing</p>
+        <h2 class="free">FREE!</h2>
+        <p>Every profile picture is free at the moment.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#top">Back to top</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#steps">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="index.html">Thumbnails</a>
+      </nav>
+      <p>&copy; Fliqps</p>
+    </div>
+  </footer>
+
+  <script src="js/pfps.js" defer></script>
+</body>
+</html>

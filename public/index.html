@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Pinyon+Script&family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/site.css">
   <script src="js/background.js"></script>
+  <script src="js/accent.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -24,6 +25,7 @@
         <a href="#handmade" aria-current="false">Made by hand</a>
         <a href="#pricing" aria-current="false">Pricing</a>
         <a href="#faq" aria-current="false">FAQ</a>
+        <a href="pfps.html" aria-current="false">PFPs</a>
         <a href="#account" aria-current="false" data-auth-link>Sign in</a>
       </nav>
     </div>
@@ -41,7 +43,7 @@
             talk the design through with us, and get a thumbnail that suits your channel.
           </p>
           <div class="actions">
-            <a class="btn btn-gold" href="#account">Sign in</a>
+            <a class="btn btn-accent" href="#account">Sign in</a>
             <a class="btn" href="#handmade">See how each one is made</a>
           </div>
           <span class="diamond" aria-hidden="true"></span>
@@ -138,7 +140,7 @@
         <div class="card">
           <h3>Prices are on Discord</h3>
           <p>Prices, turnaround times and what each package includes are posted on our Discord server.</p>
-          <p><a class="btn btn-gold" href="https://discord.gg/AXPqTxb42c" target="_blank" rel="noopener">Join the Discord</a></p>
+          <p><a class="btn btn-accent" href="https://discord.gg/AXPqTxb42c" target="_blank" rel="noopener">Join the Discord</a></p>
         </div>
       </div>
     </section>
@@ -188,7 +190,7 @@
             We never receive or store your Discord or Google password.
           </p>
           <div class="provider-list">
-            <button class="btn btn-gold" type="button" data-provider="discord">Continue with Discord</button>
+            <button class="btn btn-accent" type="button" data-provider="discord">Continue with Discord</button>
             <button class="btn" type="button" data-provider="google">Continue with Google</button>
           </div>
         </div>
@@ -211,8 +213,8 @@
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Background</p>
-          <h2>Customise the background</h2>
-          <p>Pick a colour or upload your own image. This is saved on this device only. Other visitors see the default black background.</p>
+          <h2>Background and accent</h2>
+          <p>Pick a background and an accent colour. These are saved on this device only. Other visitors see the default look.</p>
         </div>
         <div class="swatches">
           <button class="swatch" type="button" data-bg="#0B0B0B" data-label="Black" aria-pressed="false" style="background:#0B0B0B;color:#FFFFFF">Black</button>
@@ -230,6 +232,14 @@
         </div>
         <button class="btn" type="button" id="bg-reset">Reset to default</button>
         <p class="status" id="bg-status" role="status" aria-live="polite"></p>
+        <div class="accent-block">
+          <div class="field">
+            <label for="accent-color">Accent colour (used for buttons and highlights)</label>
+            <input type="color" id="accent-color" value="#d4af37">
+          </div>
+          <button class="btn" type="button" id="accent-reset">Reset accent to gold</button>
+          <p class="status" id="accent-status" role="status" aria-live="polite"></p>
+        </div>
       </div>
     </section>
   </main>
@@ -243,6 +253,7 @@
         <a href="#handmade">Made by hand</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
+        <a href="pfps.html">PFPs</a>
         <a href="#account" data-auth-link>Sign in</a>
         <a href="#background">Background</a>
       </nav>

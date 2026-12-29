@@ -1,7 +1,8 @@
-/* Fliqps Thumbnails: black and white with gold for emphasis, dividers and calls to action. */
+/* Fliqps Thumbnails: black and white, with an accent colour (gold by default) for emphasis and calls to action. */
 :root {
-  --gold: #D4AF37;
-  --gold-hover: #E3C25A;
+  --accent: #D4AF37;
+  --accent-hover: color-mix(in srgb, var(--accent) 80%, #FFFFFF);
+  --on-accent: #0B0B0B;
   --bg: #0B0B0B;
   --fg: #FFFFFF;
   --panel: color-mix(in srgb, var(--bg) 92%, var(--fg));
@@ -47,7 +48,7 @@ h1 { font-size: clamp(2.3rem, 5.6vw, 4.2rem); }
 h2 { font-size: clamp(1.8rem, 3.8vw, 2.6rem); }
 h3 { font-size: 1.15rem; letter-spacing: 0.05em; }
 
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .wrap { width: min(1120px, 100% - 48px); margin: 0 auto; }
 
@@ -55,7 +56,7 @@ h3 { font-size: 1.15rem; letter-spacing: 0.05em; }
   font-family: var(--font-script);
   font-weight: 400;
   letter-spacing: 0;
-  color: var(--gold);
+  color: var(--accent);
   line-height: 1.1;
 }
 
@@ -65,7 +66,7 @@ h3 { font-size: 1.15rem; letter-spacing: 0.05em; }
   top: 8px;
   z-index: 50;
   padding: 8px 12px;
-  background: var(--gold);
+  background: var(--accent);
   color: #0B0B0B;
 }
 .skip-link:focus { left: 8px; }
@@ -122,7 +123,7 @@ h3 { font-size: 1.15rem; letter-spacing: 0.05em; }
   right: 12px;
   bottom: 0;
   height: 2px;
-  background: var(--gold);
+  background: var(--accent);
   transform: scaleX(0);
   transition: transform 0.2s ease;
 }
@@ -147,7 +148,7 @@ section { scroll-margin-top: 68px; }
   color: var(--muted);
 }
 .eyebrow::before,
-.eyebrow::after { content: ""; width: 36px; height: 1px; background: var(--gold); }
+.eyebrow::after { content: ""; width: 36px; height: 1px; background: var(--accent); }
 .note { font-size: 0.9rem; color: var(--muted); }
 
 /* Ornament: a hairline divider with a gold diamond */
@@ -159,11 +160,11 @@ section { scroll-margin-top: 68px; }
   margin: 0 auto 28px;
 }
 .ornament::before,
-.ornament::after { content: ""; flex: 1; height: 1px; background: var(--gold); }
+.ornament::after { content: ""; flex: 1; height: 1px; background: var(--accent); }
 .ornament span {
   width: 8px;
   height: 8px;
-  background: var(--gold);
+  background: var(--accent);
   transform: rotate(45deg);
 }
 
@@ -181,13 +182,13 @@ section { scroll-margin-top: 68px; }
   margin: 0 auto;
   padding: 72px 56px;
   text-align: center;
-  border: 1px solid color-mix(in srgb, var(--gold) 60%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
 }
 .hero-frame::before {
   content: "";
   position: absolute;
   inset: 8px;
-  border: 1px solid color-mix(in srgb, var(--gold) 22%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
   pointer-events: none;
 }
 .hero-frame::after,
@@ -197,7 +198,7 @@ section { scroll-margin-top: 68px; }
   left: 50%;
   width: 11px;
   height: 11px;
-  background: var(--gold);
+  background: var(--accent);
   transform: translateX(-50%) rotate(45deg);
 }
 .hero-frame::after { top: -6px; }
@@ -234,8 +235,13 @@ section { scroll-margin-top: 68px; }
   transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
 .btn:hover { background: var(--fg); color: var(--bg); }
-.btn-gold { background: var(--gold); border-color: var(--gold); color: #0B0B0B; }
-.btn-gold:hover { background: var(--gold-hover); border-color: var(--gold-hover); color: #0B0B0B; }
+.btn-accent { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn-accent:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--on-accent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent);
+}
 
 /* Cards and grids */
 .grid {
@@ -261,13 +267,13 @@ section { scroll-margin-top: 68px; }
   position: absolute;
   width: 18px;
   height: 18px;
-  border: 0 solid var(--gold);
+  border: 0 solid var(--accent);
   pointer-events: none;
   transition: width 0.25s, height 0.25s;
 }
 .card::before { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; }
 .card::after { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
-.card:hover { border-color: color-mix(in srgb, var(--gold) 40%, var(--line)); }
+.card:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
 .card:hover::before,
 .card:hover::after { width: 34px; height: 34px; }
 .card h3 { margin-bottom: 12px; }
@@ -276,7 +282,7 @@ section { scroll-margin-top: 68px; }
   display: block;
   margin-bottom: 18px;
   font: 700 2.4rem / 1 var(--font-display);
-  color: var(--gold);
+  color: var(--accent);
 }
 .frame {
   position: relative;
@@ -304,7 +310,7 @@ section { scroll-margin-top: 68px; }
 .frame span {
   width: 9px;
   height: 9px;
-  background: var(--gold);
+  background: var(--accent);
   transform: rotate(45deg);
 }
 
@@ -325,7 +331,7 @@ section { scroll-margin-top: 68px; }
 .faq summary::after {
   content: "+";
   font: 400 1.6rem / 1 var(--font-display);
-  color: var(--gold);
+  color: var(--accent);
 }
 .faq details[open] summary::after { content: "\2013"; }
 .faq details p { max-width: 680px; margin: 0 0 24px; color: var(--muted); }
@@ -364,7 +370,7 @@ section { scroll-margin-top: 68px; }
   font: 600 0.8rem var(--font-body);
   cursor: pointer;
 }
-.swatch[aria-pressed="true"] { outline: 2px solid var(--gold); outline-offset: 3px; }
+.swatch[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 3px; }
 .field { display: grid; gap: 8px; max-width: 360px; margin: 0 auto 24px; text-align: left; }
 .field label { font-weight: 600; }
 input[type="color"] {
@@ -377,6 +383,7 @@ input[type="color"] {
   cursor: pointer;
 }
 input[type="file"] { color: var(--muted); }
+.accent-block { margin-top: 48px; padding-top: 48px; border-top: 1px solid var(--line); text-align: center; }
 
 /* Footer */
 .site-footer {
@@ -389,7 +396,7 @@ input[type="file"] { color: var(--muted); }
 .site-footer .script { display: block; font-size: 2rem; margin-bottom: 20px; }
 .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 24px; margin-bottom: 28px; }
 .footer-links a { color: var(--fg); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; }
-.footer-links a:hover { color: var(--gold); }
+.footer-links a:hover { color: var(--accent); }
 
 /* Small screens */
 @media (max-width: 760px) {
