@@ -90,7 +90,10 @@ Deno.serve(async (req) => {
       .eq("succeeded", false)
       .gte("attempted_at", since)
     : { count: 0, error: null };
-  if (userCountError || ipCountError) return json({ error: "server_error" }, 500, origin);
+  if (userCountError || ipCountError) {
+    const detail = (userCountError ?? ipCountError)!.message;
+    return json({ error: "server_error", detail }, 500, origin);
+  }
   if ((byUser ?? 0) >= MAX_FAILED_ATTEMPTS || (byIp ?? 0) >= MAX_FAILED_ATTEMPTS) {
     return json({ error: "too_many_attempts", retry_after_minutes: 15 }, 429, origin);
   }
@@ -101,7 +104,7 @@ Deno.serve(async (req) => {
   const { error: logError } = await admin
     .from("admin_unlock_attempts")
     .insert({ user_id: userId, ip, succeeded: ok });
-  if (logError) return json({ error: "server_error" }, 500, origin);
+  if (logError) return json({ error: "server_error", detail: logError.message }, 500, origin);
 
   if (!ok) return json({ error: "wrong_password" }, 403, origin);
 
@@ -112,7 +115,7 @@ Deno.serve(async (req) => {
     token_hash: await sha256Hex(token),
     expires_at: expiresAt,
   });
-  if (sessionError) return json({ error: "server_error" }, 500, origin);
+  if (sessionError) return json({ error: "server_error", detail: sessionError.message }, 500, origin);
 
   return json({ token, expires_at: expiresAt }, 200, origin);
 });

@@ -89,7 +89,11 @@ async function unlock(password) {
     body: JSON.stringify({ password }),
   });
   const body = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(body.error || `http_${response.status}`);
+  if (!response.ok) {
+    const err = new Error(body.error || `http_${response.status}`);
+    err.detail = body.detail;
+    throw err;
+  }
   return body;
 }
 
@@ -114,7 +118,8 @@ $("unlock-form").addEventListener("submit", async (event) => {
   } catch (err) {
     console.error(err);
     const known = UNLOCK_MESSAGES[err.message];
-    status.textContent = known || `Admin unlock could not be checked (${err.message}). Please try again later.`;
+    const detail = err.detail ? `: ${err.detail}` : "";
+    status.textContent = known || `Admin unlock could not be checked (${err.message}${detail}). Please try again later.`;
   } finally {
     button.disabled = false;
   }
