@@ -315,7 +315,15 @@ function expireAdmin() {
 }
 
 async function render() {
-  member = await currentMember();
+  try {
+    member = await currentMember();
+  } catch (err) {
+    console.error(err);
+    forgetToken();
+    stopChat();
+    showGate(`Could not load your account (${err.message || err}). Refresh the page and try again.`);
+    return;
+  }
   applyAuthNav(member.session);
   if (!member.session) {
     forgetToken();
