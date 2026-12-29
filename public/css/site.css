@@ -135,6 +135,17 @@ h3 { font-size: 1.15rem; letter-spacing: 0.05em; }
 section { scroll-margin-top: 68px; }
 .section { padding: 120px 0; border-top: 1px solid var(--line); }
 .section-head { max-width: 680px; margin: 0 auto 56px; text-align: center; }
+
+/* Pricing: centred FREE! block, same as the PFPs page */
+.price { text-align: center; }
+.price .free {
+  margin: 0 0 16px;
+  font-size: clamp(4.5rem, 16vw, 9.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+.price p:last-child { margin: 0; color: var(--muted); font-size: 1.1rem; }
 .section-head p:not(.eyebrow) { margin: 18px auto 0; color: var(--muted); font-size: 1.1rem; }
 .eyebrow {
   display: flex;
