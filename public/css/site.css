@@ -349,6 +349,61 @@ section { scroll-margin-top: 68px; }
   transform: rotate(45deg);
 }
 
+/* Thumbnails: clickable example tiles and a YouTube style preview */
+.thumb-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.thumb-tile::before { display: none; }
+.thumb-tile img { width: 100%; height: 100%; object-fit: cover; }
+.thumb-tile:hover { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); }
+.thumb-tile[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.yt-example {
+  max-width: 760px;
+  margin: 40px auto 0;
+  padding: 28px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.yt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.yt {
+  padding: 16px;
+  background: #0F0F0F;
+  color: #F1F1F1;
+  border-radius: 12px;
+}
+.yt-video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
+.yt-title { margin: 14px 0 14px; font-size: 1.05rem; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.yt-channel { display: flex; align-items: center; gap: 12px; }
+.yt-avatar {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #3F3F3F;
+  color: #F1F1F1;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+}
+.yt-name { margin: 0; font-weight: 600; font-size: 0.95rem; }
+.yt-meta { margin: 0; font-size: 0.85rem; color: #AAAAAA; }
+
 /* FAQ */
 .faq { max-width: 820px; margin: 0 auto; border-top: 1px solid var(--line); }
 .faq details { border-bottom: 1px solid var(--line); }
@@ -441,6 +496,7 @@ input[type="file"] { color: var(--muted); }
   .tabs { order: 3; width: 100%; margin-left: 0; }
   .tabs a { height: 46px; padding: 0 10px; }
   .section { padding: 80px 0; }
+  .yt-example { padding: 18px; }
   .hero { padding: 56px 0 96px; }
   .hero-frame { padding: 56px 24px; }
   .section-head { margin-bottom: 40px; }

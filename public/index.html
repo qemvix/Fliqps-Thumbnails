@@ -92,13 +92,35 @@
           <p>Examples will appear here once the owner has approved them for display.</p>
         </div>
         <div class="grid">
-          <div class="frame"><span aria-hidden="true"></span>Coming soon</div>
-          <div class="frame"><span aria-hidden="true"></span>Coming soon</div>
+          <button class="frame thumb-tile" type="button" aria-pressed="false" data-title="PVPING UNTIL IM MONITIZED" data-views="24K views" data-time="3 days ago">
+            <img src="images/thumbnails/pvping_until_monetized.png" alt="Example thumbnail: PVPING UNTIL IM MONITIZED" width="1280" height="720" loading="lazy">
+          </button>
+          <button class="frame thumb-tile" type="button" aria-pressed="false" data-title="HT4 MONTAGE" data-views="8.1K views" data-time="1 week ago">
+            <img src="images/thumbnails/ht4_montage.png" alt="Example thumbnail: HT4 MONTAGE" width="1280" height="720" loading="lazy">
+          </button>
           <div class="frame"><span aria-hidden="true"></span>Coming soon</div>
           <div class="frame"><span aria-hidden="true"></span>Coming soon</div>
           <div class="frame"><span aria-hidden="true"></span>Coming soon</div>
           <div class="frame"><span aria-hidden="true"></span>Coming soon</div>
         </div>
+
+        <section id="video-example" class="yt-example" aria-labelledby="video-title" hidden>
+          <div class="yt-head">
+            <h3 id="video-title">Example</h3>
+            <button class="btn" type="button" id="video-close">Close</button>
+          </div>
+          <div class="yt">
+            <img class="yt-video" id="video-thumb" src="" alt="">
+            <p class="yt-title" id="video-name"></p>
+            <div class="yt-channel">
+              <span class="yt-avatar" aria-hidden="true">F</span>
+              <div>
+                <p class="yt-name">Fliqps Thumbnails</p>
+                <p class="yt-meta"><span id="video-views"></span> &middot; <span id="video-time"></span></p>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -262,6 +284,7 @@
 
   <script src="js/config.js"></script>
   <script src="js/site.js" defer></script>
+  <script src="js/gallery.js" defer></script>
   <script type="module" src="js/auth.js"></script>
 </body>
 </html>
