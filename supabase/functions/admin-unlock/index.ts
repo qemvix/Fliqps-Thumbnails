@@ -39,6 +39,21 @@ function constantTimeEqual(a: string, b: string): boolean {
   return diff === 0;
 }
 
+// Newer Supabase projects provide SUPABASE_SECRET_KEYS (JSON); older ones use SUPABASE_SERVICE_ROLE_KEY.
+function serviceKey(): string {
+  const list = Deno.env.get("SUPABASE_SECRET_KEYS");
+  if (list) {
+    try {
+      const keys = JSON.parse(list) as Record<string, string>;
+      const key = keys.default ?? Object.values(keys)[0];
+      if (key) return key;
+    } catch {
+      // Not JSON: fall back to the older variable.
+    }
+  }
+  return Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+}
+
 function randomToken(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(32));
   return [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -57,7 +72,7 @@ Deno.serve(async (req) => {
   const jwt = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
   const admin = createClient(
     Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    serviceKey(),
     { auth: { persistSession: false, autoRefreshToken: false } },
   );
   const { data: userData, error: userError } = await admin.auth.getUser(jwt);
@@ -92,7 +107,7 @@ Deno.serve(async (req) => {
     : { count: 0, error: null };
   if (userCountError || ipCountError) {
     const detail = (userCountError ?? ipCountError)!.message;
-    return json({ error: "server_error", detail }, 500, origin);
+    return json({ error: "server_error", step: "count_attempts", detail }, 500, origin);
   }
   if ((byUser ?? 0) >= MAX_FAILED_ATTEMPTS || (byIp ?? 0) >= MAX_FAILED_ATTEMPTS) {
     return json({ error: "too_many_attempts", retry_after_minutes: 15 }, 429, origin);
@@ -104,7 +119,7 @@ Deno.serve(async (req) => {
   const { error: logError } = await admin
     .from("admin_unlock_attempts")
     .insert({ user_id: userId, ip, succeeded: ok });
-  if (logError) return json({ error: "server_error", detail: logError.message }, 500, origin);
+  if (logError) return json({ error: "server_error", step: "log_attempt", detail: logError.message }, 500, origin);
 
   if (!ok) return json({ error: "wrong_password" }, 403, origin);
 
@@ -115,7 +130,7 @@ Deno.serve(async (req) => {
     token_hash: await sha256Hex(token),
     expires_at: expiresAt,
   });
-  if (sessionError) return json({ error: "server_error", detail: sessionError.message }, 500, origin);
+  if (sessionError) return json({ error: "server_error", step: "save_session", detail: sessionError.message }, 500, origin);
 
   return json({ token, expires_at: expiresAt }, 200, origin);
 });
