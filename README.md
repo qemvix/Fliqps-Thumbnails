@@ -23,7 +23,7 @@ Copy `.env.example` to `.env` for local settings. Set these as environment varia
 | `DATA_DIR` | Folder for the database and uploads. Default `./data`. |
 | `DATABASE_PATH` | Optional database file override. |
 | `PUBLIC_BASE_URL` | Public site address, used for sign-in redirects. |
-| `*_CLIENT_ID`, `*_CLIENT_SECRET` | Discord, Google and Microsoft sign-in keys (Phase 1). |
+| `*_CLIENT_ID`, `*_CLIENT_SECRET` | Discord and Google sign-in keys (Phase 1). |
 
 ## Hosting
 

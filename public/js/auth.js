@@ -7,8 +7,7 @@ export const supabase = createClient(config.supabaseUrl, config.supabasePublisha
   auth: { flowType: "pkce", detectSessionInUrl: true, persistSession: true }
 });
 
-// Supabase provider names. Microsoft is called "azure" in Supabase.
-const providers = { discord: "discord", google: "google", microsoft: "azure" };
+const providers = { discord: "discord", google: "google" };
 
 export async function signIn(name) {
   const provider = providers[name];
