@@ -104,6 +104,30 @@ h3 { font-size: 1.15rem; letter-spacing: 0.05em; }
   scrollbar-width: none;
 }
 .tabs::-webkit-scrollbar { display: none; }
+
+/* Discord button: accent outline, outlined logo */
+.discord-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  align-self: center;
+  flex: none;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  color: var(--accent);
+  font: 600 0.74rem var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+.discord-btn svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; }
+.discord-btn:hover { background: var(--accent); color: var(--on-accent); }
+.footer-discord { margin: 0 auto 28px; }
 .tabs a {
   position: relative;
   display: flex;
