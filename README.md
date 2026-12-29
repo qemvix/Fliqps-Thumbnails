@@ -19,22 +19,16 @@ Copy `.env.example` to `.env` for local settings. Set these as environment varia
 
 | Variable | Purpose |
 | --- | --- |
-| `PORT` | Port to listen on (Render sets this). |
-| `DATA_DIR` | Folder for the database and uploads. Local default `./data`; Render uses `/var/data`. |
+| `PORT` | Port to listen on (set by the host if needed). |
+| `DATA_DIR` | Folder for the database and uploads. Default `./data`. |
 | `DATABASE_PATH` | Optional database file override. |
 | `PUBLIC_BASE_URL` | Public site address, used for sign-in redirects. |
 | `*_CLIENT_ID`, `*_CLIENT_SECRET` | Discord, Google and Microsoft sign-in keys (Phase 1). |
 
-## Deploy on Render
+## Hosting
 
-1. Push this repo to GitHub.
-2. In Render, choose **New > Blueprint** and select the repo. Render reads `render.yaml`.
-3. Fill in the environment variables marked as secret in the Render dashboard.
-4. Set `PUBLIC_BASE_URL` to the Render URL (or the custom domain once connected).
-5. Auto-deploy is on, so each push to the main branch redeploys.
-
-The persistent disk at `/var/data` keeps the database and uploads across deploys.
-Back up the disk before any major change.
+Hosting is not chosen yet. The plan is a free backend service (Supabase for database,
+sign-in and file storage). Hosting choice pending client approval. Do not add a paid host.
 
 ## Status
 

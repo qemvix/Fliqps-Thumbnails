@@ -60,7 +60,7 @@ async function handle(req, res) {
   const { pathname } = new URL(req.url, 'http://localhost');
   const clean = pathname.replace(/\/+$/, '') || '/';
 
-  // Health check used by Render.
+  // Health check for hosting monitors.
   if (clean === '/healthz') {
     return send(res, 200, 'ok', 'text/plain; charset=utf-8');
   }
