@@ -71,6 +71,7 @@ const UNLOCK_MESSAGES = {
   too_many_attempts: "Too many wrong tries. Wait 15 minutes and try again.",
   sign_in_required: "Your sign-in has ended. Sign in again.",
   not_configured: "Admin unlock is not set up yet.",
+  timeout: "The admin check took too long to answer. Try again in a moment.",
 };
 
 async function unlock(password) {
@@ -87,6 +88,7 @@ async function unlock(password) {
       "apikey": supabasePublishableKey,
     },
     body: JSON.stringify({ password }),
+    signal: AbortSignal.timeout(20000),
   });
   const body = await response.json().catch(() => ({}));
   if (!response.ok) {
@@ -117,9 +119,9 @@ $("unlock-form").addEventListener("submit", async (event) => {
     openPanel();
   } catch (err) {
     console.error(err);
-    const known = UNLOCK_MESSAGES[err.message];
+    const code = err.name === "TimeoutError" ? "timeout" : err.message;
     const detail = err.detail ? `: ${err.detail}` : "";
-    status.textContent = known || `Admin unlock could not be checked (${err.message}${detail}). Please try again later.`;
+    status.textContent = UNLOCK_MESSAGES[code] || `Admin unlock could not be checked (${code}${detail}). Please try again later.`;
   } finally {
     button.disabled = false;
   }
