@@ -1,0 +1,14 @@
+{
+  "name": "fliqps-thumbnails",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fliqps Thumbnails website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "UNLICENSED"
+}
