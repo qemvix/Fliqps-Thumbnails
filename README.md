@@ -1,36 +1,36 @@
 # Fliqps Thumbnails
 
-Website for Fliqps Thumbnails. Plain Node.js (no framework), SQLite via the built-in `node:sqlite`.
+Static website on GitHub Pages. Accounts use Supabase (sign-in, database and file storage). No build step.
 
-## Run locally
+Live: https://qemvix.github.io/Fliqps-Thumbnails/
 
-Requires Node.js 22.13 or newer.
+## Files
 
-```bash
-npm install
-npm start
-```
+- `public/index.html`: the whole site (single page). Sections: how it works, gallery, made by hand, pricing, FAQ, account, background.
+- `public/css/site.css`: styles. Colours are variables at the top.
+- `public/js/config.js`: public Supabase URL and publishable key. Never put the secret key here.
+- `public/js/auth.js`: Discord and Google sign-in.
+- `public/js/background.js`: background customiser (saved per visitor in the browser).
+- `public/js/site.js`: highlights the current section in the menu.
+- `public/signin.html`, `account.html`, `handmade.html`: forward to the matching section of `index.html`.
+- `.github/workflows/pages.yml`: deploys `public/` to GitHub Pages on each push to `main`.
 
-Open http://localhost:3000. Health check: http://localhost:3000/healthz
+## Supabase settings
 
-## Configuration
+- Authentication > Providers: Discord and Google enabled.
+- Provider callback URL (set in Discord and Google): `https://horzkldozfjqexsaqlte.supabase.co/auth/v1/callback`
+- Authentication > URL Configuration: Site URL is the live site. `account.html` is an allowed redirect URL.
 
-Copy `.env.example` to `.env` for local settings. Set these as environment variables on the host, never in the repo.
-
-| Variable | Purpose |
-| --- | --- |
-| `PORT` | Port to listen on (set by the host if needed). |
-| `DATA_DIR` | Folder for the database and uploads. Default `./data`. |
-| `DATABASE_PATH` | Optional database file override. |
-| `PUBLIC_BASE_URL` | Public site address, used for sign-in redirects. |
-| `*_CLIENT_ID`, `*_CLIENT_SECRET` | Discord and Google sign-in keys (Phase 1). |
-
-## Hosting
-
-Hosting is not chosen yet. The plan is a free backend service (Supabase for database,
-sign-in and file storage). Hosting choice pending client approval. Do not add a paid host.
+Client secrets for Discord and Google live only in the Supabase dashboard.
 
 ## Status
 
-Phase 0 scaffold: public pages and hosting setup. Sign-in, requests, messaging, admin panel
-and profile pictures are not built yet. Items marked `[CONFIRM]` need client sign-off.
+Built: single page, sign-in and account panel, background customiser.
+
+Not built yet: requests, messaging with poll replies, admin panel, profile pictures, gallery content.
+
+All items from the client's confirmation list are now live on the page. No `[CONFIRM]` markers remain.
+
+## Legacy files
+
+`server.js`, `lib/`, `package.json`, `package-lock.json` and `.env.example` are an earlier Node server. GitHub Pages does not run them and the site no longer uses them. Remove them once the client agrees.

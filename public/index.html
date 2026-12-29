@@ -4,53 +4,250 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fliqps Thumbnails | Minecraft thumbnails, made by hand</title>
-  <meta name="description" content="Fliqps Thumbnails makes Minecraft video thumbnails by hand. Send a request, talk it through, and get a thumbnail that fits your channel.">
+  <meta name="description" content="Fliqps Thumbnails makes Minecraft video thumbnails by hand. Sign in, send a request, talk the design through, and get a thumbnail that fits your channel.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap">
   <link rel="stylesheet" href="css/site.css">
+  <script src="js/background.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="wrap">
-      <a class="wordmark" href="index.html">Fliqps Thumbnails</a>
-      <nav class="site-nav" aria-label="Main">
-        <a href="handmade.html">Made by hand</a>
-        <a href="signin.html" data-auth-link>Sign in</a>
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top">Fliqps Thumbnails</a>
+      <nav class="tabs" aria-label="Sections">
+        <a href="#top" aria-current="true">Home</a>
+        <a href="#how" aria-current="false">How it works</a>
+        <a href="#gallery" aria-current="false">Gallery</a>
+        <a href="#handmade" aria-current="false">Made by hand</a>
+        <a href="#pricing" aria-current="false">Pricing</a>
+        <a href="#faq" aria-current="false">FAQ</a>
+        <a href="#account" aria-current="false" data-auth-link>Sign in</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <div class="hero">
-      <div class="wrap">
+    <section id="top" class="hero">
+      <div class="wrap hero-inner">
+        <p class="badge">Made by hand. No AI.</p>
         <h1>Minecraft thumbnails, made by hand.</h1>
         <p class="lead">
           Fliqps Thumbnails is a small service for Minecraft creators. Tell us about your video,
           talk the design through with us, and get a thumbnail that suits your channel.
         </p>
-        <a class="button" href="handmade.html">See how each one is made</a>
+        <div class="actions">
+          <a class="btn btn-gold" href="#account">Sign in</a>
+          <a class="btn" href="#handmade">See how each one is made</a>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <section class="block" aria-labelledby="how-heading">
+    <section id="how" class="section">
       <div class="wrap">
-        <h2 id="how-heading">How it works</h2>
-        <ol class="steps">
-          <li><span class="num">Step 1</span>Sign in with Discord or Google.</li>
-          <li><span class="num">Step 2</span>Send a request with your video idea and any reference images.</li>
-          <li><span class="num">Step 3</span>We reply, refine the design with you, and deliver the final file.</li>
+        <div class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2>From idea to finished thumbnail</h2>
+        </div>
+        <ol class="grid steps">
+          <li class="card">
+            <span class="step-num" aria-hidden="true">01</span>
+            <h3>Sign in</h3>
+            <p>Use your Discord or Google account. You do not need a new password.</p>
+          </li>
+          <li class="card">
+            <span class="step-num" aria-hidden="true">02</span>
+            <h3>Send a request</h3>
+            <p>Tell us about your video and share any reference images.</p>
+          </li>
+          <li class="card">
+            <span class="step-num" aria-hidden="true">03</span>
+            <h3>Talk it through</h3>
+            <p>We reply, refine the design with you, and you can answer polls to pick options. Replies are written by people.</p>
+          </li>
+          <li class="card">
+            <span class="step-num" aria-hidden="true">04</span>
+            <h3>Get your thumbnail</h3>
+            <p>We deliver the final file once you are happy with it.</p>
+          </li>
         </ol>
-        <p class="note">Pricing and turnaround times will be listed here once confirmed. [CONFIRM]</p>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Gallery</p>
+          <h2>Recent work</h2>
+          <p>Examples will appear here once the owner has approved them for display.</p>
+        </div>
+        <div class="grid">
+          <div class="frame">Example thumbnail to be added</div>
+          <div class="frame">Example thumbnail to be added</div>
+          <div class="frame">Example thumbnail to be added</div>
+          <div class="frame">Example thumbnail to be added</div>
+          <div class="frame">Example thumbnail to be added</div>
+          <div class="frame">Example thumbnail to be added</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="handmade" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Made by hand</p>
+          <h2>Made by hand, no AI.</h2>
+          <p>
+            Every thumbnail is built by a person, layer by layer, in our own editing software.
+            We do not use AI image generators at any stage, from first sketch to final export.
+          </p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <h3>Placed by hand</h3>
+            <p>Every image, text layer and effect is placed by hand.</p>
+          </div>
+          <div class="card">
+            <h3>Written by people</h3>
+            <p>Messages and replies are written by people, never generated.</p>
+          </div>
+          <div class="card">
+            <h3>Never used for training</h3>
+            <p>Your files are not used to train any AI model.</p>
+          </div>
+        </div>
+        <p class="note">
+          "No AI" means every design is built by hand. Process proof (layer screenshots or video)
+          is available on request.
+        </p>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Pricing</p>
+          <h2>Pricing</h2>
+        </div>
+        <div class="card">
+          <h3>Prices are on Discord</h3>
+          <p>Prices, turnaround times and what each package includes are posted on our Discord server.</p>
+          <p><a class="btn btn-gold" href="https://discord.gg/AXPqTxb42c" target="_blank" rel="noopener">Join the Discord</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2>Common questions</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>How do I sign in?</summary>
+            <p>Choose Discord or Google in the Account section. We receive your name, email address and profile details from that account. We never receive or store your password.</p>
+          </details>
+          <details>
+            <summary>Which file types can I send?</summary>
+            <p>Reference images and message attachments: PNG or JPG, up to 10 MB. Profile pictures: JPG, PNG or WebP, up to 2 MB, at least 128 × 128 pixels.</p>
+          </details>
+          <details>
+            <summary>What size are thumbnails?</summary>
+            <p>Thumbnails are delivered at 1280 × 720 pixels as PNG.</p>
+          </details>
+          <details>
+            <summary>Is any AI used?</summary>
+            <p>No. Every design is made by hand, and we do not use AI image generators at any stage.</p>
+          </details>
+          <details>
+            <summary>How long does a thumbnail take?</summary>
+            <p>Turnaround times are posted with the prices on our <a href="https://discord.gg/AXPqTxb42c" target="_blank" rel="noopener">Discord server</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="account" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Account</p>
+          <h2 id="account-title">Sign in</h2>
+        </div>
+
+        <div id="account-signed-out" class="account">
+          <p class="lead">Choose the account you already use. You do not need a new password.</p>
+          <p class="note">
+            We store the profile details your sign-in account shares with us, including your email address.
+            We never receive or store your Discord or Google password.
+          </p>
+          <div class="provider-list">
+            <button class="btn btn-gold" type="button" data-provider="discord">Continue with Discord</button>
+            <button class="btn" type="button" data-provider="google">Continue with Google</button>
+          </div>
+        </div>
+
+        <div id="account-signed-in" class="account" hidden>
+          <dl class="details">
+            <dt>Name</dt><dd id="acc-name"></dd>
+            <dt>Email</dt><dd id="acc-email"></dd>
+            <dt>Signed in with</dt><dd id="acc-provider"></dd>
+          </dl>
+          <button class="btn" type="button" id="sign-out">Sign out</button>
+          <p class="note">Requests and messages are being built and will appear here once they are live.</p>
+        </div>
+
+        <p class="status" id="account-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="background" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Background</p>
+          <h2>Customise the background</h2>
+          <p>Pick a colour or upload your own image. This is saved on this device only. Other visitors see the default black background.</p>
+        </div>
+        <div class="swatches">
+          <button class="swatch" type="button" data-bg="#0B0B0B" data-label="Black" aria-pressed="false" style="background:#0B0B0B;color:#FFFFFF">Black</button>
+          <button class="swatch" type="button" data-bg="#1C1C1C" data-label="Charcoal" aria-pressed="false" style="background:#1C1C1C;color:#FFFFFF">Charcoal</button>
+          <button class="swatch" type="button" data-bg="#EDEDED" data-label="Light grey" aria-pressed="false" style="background:#EDEDED;color:#0B0B0B">Light grey</button>
+          <button class="swatch" type="button" data-bg="#FFFFFF" data-label="White" aria-pressed="false" style="background:#FFFFFF;color:#0B0B0B">White</button>
+        </div>
+        <div class="field">
+          <label for="bg-color">Custom colour</label>
+          <input type="color" id="bg-color" value="#0b0b0b">
+        </div>
+        <div class="field">
+          <label for="bg-image">Upload an image (PNG, JPG or WebP, up to 1.5 MB)</label>
+          <input type="file" id="bg-image" accept="image/png,image/jpeg,image/webp">
+        </div>
+        <button class="btn" type="button" id="bg-reset">Reset to default</button>
+        <p class="status" id="bg-status" role="status" aria-live="polite"></p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>&copy; Fliqps Thumbnails. This is an independent fan site. Minecraft is a trademark of Mojang Studios. This site is not affiliated with or endorsed by Mojang Studios or Microsoft.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#top">Back to top</a>
+        <a href="#how">How it works</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#handmade">Made by hand</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#account" data-auth-link>Sign in</a>
+        <a href="#background">Background</a>
+      </nav>
+      <p>&copy; Fliqps Thumbnails</p>
     </div>
   </footer>
+
   <script src="js/config.js"></script>
+  <script src="js/site.js" defer></script>
   <script type="module" src="js/auth.js"></script>
 </body>
 </html>
