@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your account | Fliqps Thumbnails</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="index.html">Fliqps Thumbnails</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="handmade.html">Made by hand</a>
+        <a href="account.html" data-auth-link aria-current="page">Account</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero">
+      <div class="wrap">
+        <h1 id="title">Checking your sign-in...</h1>
+        <div id="signed-in" hidden>
+          <dl class="details">
+            <dt>Name</dt><dd id="name"></dd>
+            <dt>Email</dt><dd id="email"></dd>
+            <dt>Signed in with</dt><dd id="provider"></dd>
+          </dl>
+          <button class="button" type="button" id="sign-out">Sign out</button>
+        </div>
+        <div id="signed-out" hidden>
+          <p class="lead">You are not signed in.</p>
+          <a class="button" href="signin.html">Sign in</a>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; Fliqps Thumbnails. Not affiliated with Mojang Studios or Microsoft. [CONFIRM: final legal wording]</p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script type="module">
+    import { supabase, signOut } from "./js/auth.js";
+
+    const $ = (id) => document.getElementById(id);
+    const status = $("status");
+
+    // Show the reason if the sign-in provider returned an error.
+    const params = new URLSearchParams(location.search);
+    if (params.get("error_description")) {
+      status.textContent = "Sign-in did not finish: " + params.get("error_description");
+    }
+
+    supabase.auth.onAuthStateChange((event, session) => {
+      if (event !== "INITIAL_SESSION" && event !== "SIGNED_IN" && event !== "SIGNED_OUT") return;
+      const user = session?.user;
+      $("signed-in").hidden = !user;
+      $("signed-out").hidden = !!user;
+      $("title").textContent = user ? "Your account" : "Not signed in";
+      if (!user) return;
+      $("name").textContent = user.user_metadata?.full_name || user.user_metadata?.name || "Not provided";
+      $("email").textContent = user.email || "Not provided";
+      $("provider").textContent = user.app_metadata?.provider || "Unknown";
+    });
+
+    $("sign-out").addEventListener("click", async () => {
+      try {
+        await signOut();
+        location.replace("index.html");
+      } catch (err) {
+        console.error(err);
+        status.textContent = "Could not sign out. Please try again.";
+      }
+    });
+  </script>
+</body>
+</html>
