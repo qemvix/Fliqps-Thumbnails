@@ -120,8 +120,11 @@ $("unlock-form").addEventListener("submit", async (event) => {
   } catch (err) {
     console.error(err);
     const code = err.name === "TimeoutError" ? "timeout" : err.message;
+    const known = UNLOCK_MESSAGES[code];
     const detail = err.detail ? `: ${err.detail}` : "";
-    status.textContent = UNLOCK_MESSAGES[code] || `Admin unlock could not be checked (${code}${detail}). Please try again later.`;
+    status.textContent = known
+      ? `${known}${err.detail ? ` (${err.detail})` : ""}`
+      : `Admin unlock could not be checked (${code}${detail}). Please try again later.`;
   } finally {
     button.disabled = false;
   }
